@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPM Live Avatar Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-a"></div>
+    <div class="background-glow glow-b"></div>
+
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="kicker">Ready Player Me + MediaPipe + FastAPI</p>
+          <h1>Live Sign Avatar Studio</h1>
+          <p class="subtitle">
+            Browser face blendshapes + Python body and hands, all streaming into one
+            Three.js avatar.
+          </p>
+        </div>
+      </header>
+
+      <section class="control-grid">
+        <label>
+          Ready Player Me GLB URL
+          <input
+            id="avatarUrl"
+            type="text"
+            placeholder="https://models.readyplayer.me/your-avatar-id.glb"
+          />
+        </label>
+
+        <label>
+          Pose WebSocket URL
+          <input id="poseWsUrl" type="text" value="ws://127.0.0.1:8000/ws/pose" />
+        </label>
+
+        <div class="button-row">
+          <button id="loadAvatarBtn" class="primary">Load Avatar</button>
+          <button id="startCameraBtn">Start Webcam</button>
+          <button id="connectPoseBtn">Connect Pose Socket</button>
+          <button id="startTrackingBtn" class="accent">Start Tracking</button>
+          <button id="stopTrackingBtn" class="danger">Stop Tracking</button>
+        </div>
+
+        <div class="status-row">
+          <div id="statusCamera" class="status-pill">Camera: idle</div>
+          <div id="statusFace" class="status-pill">Face: idle</div>
+          <div id="statusPose" class="status-pill">Pose: disconnected</div>
+          <div id="statusAvatar" class="status-pill">Avatar: not loaded</div>
+        </div>
+      </section>
+
+      <section class="viewport-grid">
+        <div class="stage-card">
+          <canvas id="sceneCanvas"></canvas>
+          <video id="webcamVideo" autoplay playsinline muted></video>
+        </div>
+
+        <aside class="metrics-card">
+          <h2>Telemetry</h2>
+          <pre id="metricsText">Waiting for stream...</pre>
+          <p class="footnote">
+            Tip: keep your shoulders and hands visible for best Holistic stability.
+          </p>
+        </aside>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

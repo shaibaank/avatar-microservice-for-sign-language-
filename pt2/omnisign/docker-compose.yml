@@ -1,0 +1,91 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "16379:6379"
+    networks:
+      - omnisign_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  agent1_gesture:
+    build: ./agent1_gesture
+    ports:
+      - "18001:8001"
+    networks:
+      - omnisign_net
+    volumes:
+      - ./agent1_gesture/model:/app/model
+    command: uvicorn main:app --host 0.0.0.0 --port 8001
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+
+  agent2_syntax:
+    build: ./agent2_syntax
+    ports:
+      - "18002:8002"
+    networks:
+      - omnisign_net
+    command: uvicorn main:app --host 0.0.0.0 --port 8002
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+
+  agent3_signer:
+    build: ./agent3_signer
+    ports:
+      - "18003:8003"
+    networks:
+      - omnisign_net
+    volumes:
+      - ./agent3_signer/data:/app/data
+    command: uvicorn main:app --host 0.0.0.0 --port 8003
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+
+  orchestrator:
+    build: ./orchestrator
+    ports:
+      - "18000:8000"
+    networks:
+      - omnisign_net
+    environment:
+      AGENT1_URL: http://agent1_gesture:8001
+      AGENT2_URL: http://agent2_syntax:8002
+      AGENT3_URL: http://agent3_signer:8003
+    depends_on:
+      agent1_gesture:
+        condition: service_healthy
+      agent2_syntax:
+        condition: service_healthy
+      agent3_signer:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "15174:5173"
+    networks:
+      - omnisign_net
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+
+networks:
+  omnisign_net:
+    driver: bridge

@@ -1,0 +1,54 @@
+{
+  "HELLO": {
+    "clip_id": "hello_01",
+    "duration_ms": 900,
+    "nmm": {
+      "brow_raise": 0.4,
+      "smile": 0.6
+    }
+  },
+  "THANK_YOU": {
+    "clip_id": "thankyou_01",
+    "duration_ms": 1100,
+    "nmm": {
+      "nod": 0.5,
+      "smile": 0.8
+    }
+  },
+  "YES": {
+    "clip_id": "yes_01",
+    "duration_ms": 700,
+    "nmm": {
+      "nod": 1.0
+    }
+  },
+  "NO": {
+    "clip_id": "no_01",
+    "duration_ms": 700,
+    "nmm": {
+      "head_shake": 1.0
+    }
+  },
+  "HELP": {
+    "clip_id": "help_01",
+    "duration_ms": 1000,
+    "nmm": {
+      "brow_furrow": 0.3
+    }
+  },
+  "NAME": {
+    "clip_id": "name_01",
+    "duration_ms": 800,
+    "nmm": {
+      "brow_neutral": 1.0
+    }
+  },
+  "WHAT": {
+    "clip_id": "what_01",
+    "duration_ms": 900,
+    "nmm": {
+      "brow_raise": 0.7,
+      "mouth_open": 0.4
+    }
+  }
+}
